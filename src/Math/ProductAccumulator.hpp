@@ -5,6 +5,8 @@ namespace Tools
     template<typename Scal_, IntQ Int_ = Int64>
     class ProductAccumulator final
     {
+    public:
+        
         using Scal    = Scal_;
         using Int     = Int_;
         using Real    = Scalar::Real<Scal>;
