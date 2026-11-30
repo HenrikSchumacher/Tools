@@ -43,7 +43,7 @@ InString & TakeArray( A && a, C && from_chars, Int n, Args&&... args)
 template<NonPointerQ A, IntQ Int, typename ...Args>
 InString & TakeArray( A && a, Int n, Args&&... args )
 {
-    using T = typename std::remove_reference<typename function_traits<A>::return_type>::type;
+    using T = Result_T<A>;
     
     return TakeArray(
         std::forward<A>(a), FromChars<T>(),

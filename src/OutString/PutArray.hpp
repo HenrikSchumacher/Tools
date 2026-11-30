@@ -35,7 +35,7 @@ OutString & PutArray( A && a, C && to_chars, bool check_sizeQ, Args&&... args)
 template<NonPointerQ A, typename ...Args>
 OutString & PutArray( A && a, bool check_sizeQ, Args&&... args )
 {
-    using T = typename std::remove_reference<typename function_traits<A>::return_type>::type;
+    using T = typename std::remove_cvref<typename function_traits<A>::return_type>::type;
     
     return PutArray(
         std::forward<A>(a),

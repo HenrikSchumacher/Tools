@@ -12,7 +12,7 @@ namespace Tools
         using Int = Size_T;
         
         template<typename A>
-        using Result_T = typename std::remove_reference<typename function_traits<A>::return_type>::type;
+        using Result_T = typename std::remove_cvref<typename function_traits<A>::return_type>::type;
         
     public:
 
@@ -169,7 +169,7 @@ namespace Tools
             else
             {
                 ptr = begin;
-                Msgr::eprint("Pop", ": Buffer size was smaller than n = ", n, ". Emptying it completely.");
+                Msgr::eprint("Pop", "Buffer size was smaller than n = ", n, ". Emptying it completely.");
             }
             
             return *this;

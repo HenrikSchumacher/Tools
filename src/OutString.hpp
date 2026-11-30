@@ -14,8 +14,12 @@ namespace Tools
         
         using Int = Size_T;
         
+//        template<typename A>
+//        using Result_T = typename std::remove_const<typename std::remove_reference<typename function_traits<A>::return_type>::type>::type;
+        
+        // For some reason I need this so that std::complex<double> is handled correctly.
         template<typename A>
-        using Result_T = typename std::remove_reference<typename function_traits<A>::return_type>::type;
+        using Result_T = typename std::remove_cvref<typename function_traits<A>::return_type>::type;
     
     public:
 

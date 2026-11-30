@@ -71,21 +71,22 @@ namespace Tools
         
         static constexpr Size_T char_count = Size_T(2) * ToChars<T>::char_count + Size_T(2);
         
-        ToCharResult operator()( char * begin, char * end, const T & x ) const
+        ToCharResult operator()( char * begin, char * end, const std::complex<T> & x ) const
         {
             if( begin + char_count > end )
             {
                 return {.ptr = begin, .failedQ = true};
             }
 
-            auto r = std::to_chars( begin, end, Re(x), std::chars_format::general, std::numeric_limits<T>::max_digits10 );
+            auto r = std::to_chars( begin, end, std::real(x), std::chars_format::general, std::numeric_limits<T>::max_digits10 );
             char * ptr = r.ptr;
             *ptr = '+';
             ++ptr;
-            r = std::to_chars( begin, end, Im(x), std::chars_format::general, std::numeric_limits<T>::max_digits10 );
+            r = std::to_chars( ptr, end, std::imag(x), std::chars_format::general, std::numeric_limits<T>::max_digits10 );
+            ptr = r.ptr;
             *ptr = 'I';
             ++ptr;
-            return {.ptr = begin, .failedQ = false};
+            return {.ptr = ptr, .failedQ = false};
         }
     };
     

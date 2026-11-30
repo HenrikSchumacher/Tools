@@ -16,3 +16,18 @@ InString & Take( T & x, FromChars_T && from_chars = FromChars_T() )
     }
     return *this;
 }
+
+
+InString & TakeChars( char * c, const Size_T n )
+{
+    if( ptr + n > end  )
+    {
+        failedQ = true;
+    }
+    
+    if( failedQ ) return *this;
+    
+    std::copy_n(ptr, n, c);
+    ptr += n;
+    return *this;
+}
