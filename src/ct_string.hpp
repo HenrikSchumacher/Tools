@@ -21,7 +21,7 @@ namespace Tools
         {
             for( Size_T i = 0; i < n; ++i )
             {
-                bytes[i] = ' ';
+                bytes[i] = '\0';
             }
             bytes[n] = '\0';
         }
