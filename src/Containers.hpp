@@ -35,7 +35,7 @@ namespace Tools
         Key_T, Hash_T, std::equal_to<Key_T>, Allocator<Key_T>
     >;
 
-    template<typename Key_T, typename Val_T, typename Hash_T = Hash<Key_T>>
+    template<typename Key_T, typename Val_T, typename Hash_T = Tools::Hash<Key_T>>
     using AssociativeContainer = std::unordered_map<
         Key_T, Val_T, Hash_T, std::equal_to<Key_T>, Allocator<std::pair<const Key_T,Val_T>>
     >;
