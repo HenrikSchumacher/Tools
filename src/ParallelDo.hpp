@@ -29,7 +29,21 @@ namespace Tools
                 futures[static_cast<Size_T>(thread)] = std::async( std::launch::async, std::forward<F>(fun), thread );
             }
             
-            for( auto & future : futures ) { future.get(); }
+            for( Size_T thread = 0; thread < futures.size(); ++thread )
+            {
+                try
+                {
+                    futures[thread].get();
+                }
+                catch ( const std::exception & e )
+                {
+                    eprint("ParallelDo:", "Caught an exception thrown by std::async for thread = ", thread, ": ", std::string_view(e.what()));
+                }
+                catch (...)
+                {
+                    eprint("ParallelDo:", "Caught an unknown exception while processing thread = ", thread, ".");
+                }
+            }
         }
     }
     
@@ -168,7 +182,22 @@ namespace Tools
             futures[static_cast<Size_T>(thread)] = std::async(std::launch::async, worker, thread);
         }
         
-        for( auto & future : futures ) { future.get(); }
+        
+        for( Size_T thread = 0; thread < futures.size(); ++thread )
+        {
+            try
+            {
+                futures[thread].get();
+            }
+            catch ( const std::exception & e )
+            {
+                eprint("ParallelDo_Dynamic:", "Caught an exception thrown by std::async for thread = ", thread, ": ", std::string_view(e.what()));
+            }
+            catch (...)
+            {
+                eprint("ParallelDo_Dynamic:", "Caught an unknown exception while processing thread = ", thread, ".");
+            }
+        }
     }
     
 } // namespace Tools

@@ -47,20 +47,31 @@ namespace Tools
             
             std::vector<std::future<T>> futures ( ToSize_T(thread_count) );
             
-            for( Int thread = 0; thread < thread_count; ++thread )
+            for( Size_T thread = 0; thread < futures.size(); ++thread )
             {
-                futures[static_cast<Size_T>(thread)] = std::async( std::launch::async, std::forward<F>(f), thread );
+                futures[thread] = std::async( std::launch::async, std::forward<F>(f), static_cast<Int>(thread) );
             }
             
-            for( Int thread = 0; thread < thread_count; ++thread )
+            for( Size_T thread = 0; thread < futures.size(); ++thread )
             {
-                if constexpr ( function_traits<R>::arity == 3 )
+                try
                 {
-                    std::invoke( r, thread, futures[static_cast<Size_T>(thread)].get(), result );
+                    if constexpr ( function_traits<R>::arity == 3 )
+                    {
+                        std::invoke(r, static_cast<Int>(thread), futures[thread].get(), result);
+                    }
+                    else
+                    {
+                        std::invoke(r, futures[thread].get(), result);
+                    }
                 }
-                else
+                catch ( const std::exception & e )
                 {
-                    std::invoke( r, futures[static_cast<Size_T>(thread)].get(), result );
+                    eprint("ParallelDo_Dynamic:", "Caught an exception thrown by std::async for thread = ", thread, ": ", std::string_view(e.what()) );
+                }
+                catch (...)
+                {
+                    eprint("ParallelDo_Dynamic:", "Caught an unknown exception while processing thread = ", thread, ".");
                 }
             }
         }
