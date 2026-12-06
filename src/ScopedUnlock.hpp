@@ -25,7 +25,19 @@ namespace Tools
         ,   prev_lockedQ { object.LockedQ() }
         {
             if( prev_lockedQ ) { object.Unlock(); }
+
+//            if constexpr ( thorough_checksQ )
+//            {
+//                if( object.LockedQ() )
+//                {
+//                    eprint("ScopedUnlock(): object could not be unlocked.");
+//                }
+//            }
         }
+        
+        ScopedUnlock( ScopedUnlock && unlock ) = delete;
+        ScopedUnlock( ScopedUnlock & unlock ) = delete;
+        ScopedUnlock( const ScopedUnlock & unlock ) = delete;
         
         ~ScopedUnlock()
         {
@@ -35,7 +47,7 @@ namespace Tools
             {
                 if( actually_lockedQ )
                 {
-                    eprint("ScopedUnlock(): object is not currently locked, but should be.");
+                    eprint("ScopedUnlock(): object is currently locked, but should not be locked. Somebody must have messed around with the object.");
                 }
             }
             
