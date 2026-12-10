@@ -29,7 +29,7 @@ namespace Tools
             return;
         }
         
-        Int s = (dir == Side::Left) ? (shift % n) : (-shift % n);
+        Int s = (dir == Side::Left) ? static_cast<Int>(shift % n) : static_cast<Int>(-shift % n);
         
         if( s < Int(0) )
         {

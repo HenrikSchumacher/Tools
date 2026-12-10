@@ -30,7 +30,7 @@ namespace Tools
 #endif
     }
     
-    template<bool printQ = true, Stringy T>
+    template<bool printQ = true, StringyQ T>
     inline void print( const T & x )
     {
         if constexpr ( printQ )

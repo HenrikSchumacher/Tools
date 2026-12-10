@@ -5,7 +5,7 @@ namespace Tools
     template<typename Class_T>
     struct Messenger
     {
-        template<Stringy S>
+        template<StringyQ S>
         static OutString MethodString( S && tag )
         {
             OutString str;
@@ -27,7 +27,7 @@ namespace Tools
             return Class_T::ClassName() + "::" + tag;
         }
         
-        template<Stringy S>
+        template<StringyQ S>
         static std::string MethodName( const S & tag )
         {
             return MethodString(tag);
@@ -45,31 +45,31 @@ namespace Tools
 //            return OutString::FromMisc( Class_T::ClassName(), "::", tag, args...);
 //        }
 
-        template<Stringy S, typename... Args>
+        template<StringyQ S, typename... Args>
         static void print( const S & tag, const Args &... args )
         {
             Tools::print(Class_T::ClassName(), "::", tag, ": ", args...);
         }
         
-        template<Stringy S, typename... Args>
+        template<StringyQ S, typename... Args>
         static void logprint( const S & tag, const Args &... args )
         {
             Tools::logprint(Class_T::ClassName(), "::", tag, ": ", args...);
         }
         
-        template<Stringy S, typename... Args>
+        template<StringyQ S, typename... Args>
         static void eprint( const S & tag, const Args &... args )
         {
             Tools::eprint(Class_T::ClassName(), "::", tag, ": ", args...);
         }
         
-        template<Stringy S, typename... Args>
+        template<StringyQ S, typename... Args>
         static void error( const S & tag, const Args &... args )
         {
             Tools::error(Class_T::ClassName(), "::", tag, ": ", args...);
         }
         
-        template<Stringy S, typename... Args>
+        template<StringyQ S, typename... Args>
         static void wprint( const S & tag, const Args &... args )
         {
             Tools::wprint(Class_T::ClassName(), "::", tag, ": ", args...);

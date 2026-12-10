@@ -122,7 +122,7 @@ namespace Tools
         {
             static constexpr bool realQ     = true;
             static constexpr bool complexQ  = false;
-            static constexpr auto type_name = ct_string("UI128");
+            static constexpr auto type_name = ct_string("U128");
             static constexpr auto full_name = ct_string("unsigned __int128_t");
         };
 #endif // TOOLS_INT128_AVAILABLE

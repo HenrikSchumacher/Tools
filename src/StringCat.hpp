@@ -5,14 +5,14 @@ namespace Tools
 
     namespace Details
     {
-        template<Stringy S>
+        template<StringyQ S>
         TOOLS_FORCE_INLINE constexpr
         void StringCatHelper( std::string & str, S && s )
         {
             str.append(std::forward<S>(s));
         }
         
-        template<Stringy S, Stringy... Args>
+        template<StringyQ S, StringyQ... Args>
         TOOLS_FORCE_INLINE constexpr
         void StringCatHelper(
             std::string & str, S && s, Args &&... args
@@ -25,13 +25,13 @@ namespace Tools
     } // namespace Details
 
     /*!@brief Meow!*/
-    //    template<Stringy S>
+    //    template<StringyQ S>
     //    TOOLS_FORCE_INLINE constexpr std::string StringCat( const S & s )
     //    {
     //        return std::string(s);
     //    }
 
-    template<Stringy S>
+    template<StringyQ S>
     TOOLS_FORCE_INLINE constexpr std::string StringCat( S && s )
     {
         return std::string(std::forward<S>(s));
@@ -45,7 +45,7 @@ namespace Tools
 
 
     /*!@brief Meow!*/
-    template<Stringy... Args>
+    template<StringyQ... Args>
     TOOLS_FORCE_INLINE
     std::string StringCat( std::string && s, Args &&... args )
     {
@@ -66,7 +66,7 @@ namespace Tools
     }
 
     /*!@brief Meow!*/
-    template<Stringy S, Stringy... Args>
+    template<StringyQ S, StringyQ... Args>
     TOOLS_FORCE_INLINE
     std::string StringCat( S && s, Args &&... args )
     {

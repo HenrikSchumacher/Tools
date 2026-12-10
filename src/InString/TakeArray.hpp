@@ -10,7 +10,7 @@ public:
  *
  * @param n Leading dimension of array.
  *
- * @param args A sequence of groups of 4 arguments, each group being of the form `n`, `prefix`, `infix`, `suffix`. Here `n` must be of integral type and `prefix`, `infix`, `suffix` must satisfy the `Stringy` concept. (Typically, one wants to put string literals here.) So the separators in the stream must perfectly match the separators specified by the input sequence `args`. Otherwise, the read procedure will fail. The parameter `n` is supposed to belong to the first group if 4 arguments (it must be explicit for parsing variadic templates), so the first group in `args` must have only 3 parameters.
+ * @param args A sequence of groups of 4 arguments, each group being of the form `n`, `prefix`, `infix`, `suffix`. Here `n` must be of integral type and `prefix`, `infix`, `suffix` must satisfy the `StringyQ` concept. (Typically, one wants to put string literals here.) So the separators in the stream must perfectly match the separators specified by the input sequence `args`. Otherwise, the read procedure will fail. The parameter `n` is supposed to belong to the first group if 4 arguments (it must be explicit for parsing variadic templates), so the first group in `args` must have only 3 parameters.
  */
 
 template<NonPointerQ A, NonIntQ C, IntQ Int, typename ...Args>
@@ -36,7 +36,7 @@ InString & TakeArray( A && a, C && from_chars, Int n, Args&&... args)
  *
  * @param n Leading dimension of array.
  *
- * @param args A sequence of groups of 4 arguments, each group being of the form `n`, `prefix`, `infix`, `suffix`. Here `n` must be of integral type and `prefix`, `infix`, `suffix` must satisfy the `Stringy` concept. (Typically, one wants to put string literals here.) So the separators in the stream must perfectly match the separators specified by the input sequence `args`. Otherwise, the read procedure will fail. The parameter `n` is supposed to belong to the first group if 4 arguments (it must be explicit for parsing variadic templates), so the first group in `args` must have only 3 parameters.
+ * @param args A sequence of groups of 4 arguments, each group being of the form `n`, `prefix`, `infix`, `suffix`. Here `n` must be of integral type and `prefix`, `infix`, `suffix` must satisfy the `StringyQ` concept. (Typically, one wants to put string literals here.) So the separators in the stream must perfectly match the separators specified by the input sequence `args`. Otherwise, the read procedure will fail. The parameter `n` is supposed to belong to the first group if 4 arguments (it must be explicit for parsing variadic templates), so the first group in `args` must have only 3 parameters.
  */
 
 
@@ -56,7 +56,7 @@ private:
 
 template<
     NonPointerQ A, NonIntQ C,
-    IntQ Int, Stringy Prefix_T, Stringy Infix_T, Stringy Suffix_T,
+    IntQ Int, StringyQ Prefix_T, StringyQ Infix_T, StringyQ Suffix_T,
     typename ...Args
 >
 constexpr void takeArray(
@@ -82,7 +82,7 @@ constexpr void takeArray(
 
 template<
     NonPointerQ A, NonIntQ C,
-    IntQ Int, Stringy Prefix_T, Stringy Infix_T, Stringy Suffix_T
+    IntQ Int, StringyQ Prefix_T, StringyQ Infix_T, StringyQ Suffix_T
 >
 constexpr void takeArray(
     A && a, C && from_chars,

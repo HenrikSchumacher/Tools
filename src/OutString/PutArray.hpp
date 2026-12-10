@@ -8,7 +8,7 @@ public:
  *
  * @param check_sizeQ If `true`, then an upper bound for the number of characters needed for the array is computed and `RequireFreeSpace` is called to guarantee that the internal character buffer is large enough. CAUTION: If set to `false`, the routine will blindly write without any bound checks. _Use this only if you are sure that you reserved sufficient capacity in `OutString`, e.g., by calling `RequireFreeSpace` manually._
  *
- * @param args A sequence of groups of 4 arguments, each group being of the form `n`, `prefix`, `infix`, `suffix`. Here `n` must be of integral type and `prefix`, `infix`, `suffix` must satisfy the `Stringy` concept. (Typically, one wants to put string literals here.)
+ * @param args A sequence of groups of 4 arguments, each group being of the form `n`, `prefix`, `infix`, `suffix`. Here `n` must be of integral type and `prefix`, `infix`, `suffix` must satisfy the `StringyQ` concept. (Typically, one wants to put string literals here.)
  */
 template<NonPointerQ A, NonPointerQ C, typename ...Args>
 OutString & PutArray( A && a, C && to_chars, bool check_sizeQ, Args&&... args)
@@ -49,7 +49,7 @@ OutString & PutArray( A && a, bool check_sizeQ, Args&&... args )
 
 template<
     IntQ Int, ArrayFun<Int> A, CharConv<Result_T<A>> C,
-    Stringy Prefix_T, typename ...Args
+    StringyQ Prefix_T, typename ...Args
 >
 static OutString FromArray( A && a, C && to_chars, Int n, Prefix_T && prefix, Args&&... args )
 {
@@ -67,7 +67,7 @@ static OutString FromArray( A && a, C && to_chars, Int n, Prefix_T && prefix, Ar
     return out;
 }
 
-template< IntQ Int, ArrayFun<Int> A, Stringy Prefix_T, typename ...Args>
+template< IntQ Int, ArrayFun<Int> A, StringyQ Prefix_T, typename ...Args>
 static OutString FromArray( A && a, Int n, Prefix_T && prefix, Args&&... args )
 {
     return FromArray(
@@ -80,7 +80,7 @@ private:
 
 template<
     NonPointerQ A, NonIntQ C, IntQ Int,
-    Stringy Prefix_T, Stringy Infix_T, Stringy Suffix_T,
+    StringyQ Prefix_T, StringyQ Infix_T, StringyQ Suffix_T,
     typename ...Args
 >
 constexpr void putArray(
@@ -104,7 +104,7 @@ constexpr void putArray(
 }
 
 
-template<NonPointerQ A, NonIntQ C, IntQ Int, Stringy Prefix_T, Stringy Infix_T, Stringy Suffix_T>
+template<NonPointerQ A, NonIntQ C, IntQ Int, StringyQ Prefix_T, StringyQ Infix_T, StringyQ Suffix_T>
 constexpr void putArray(
     A && a, C && to_chars,
     Int n, Prefix_T && prefix, Infix_T && infix, Suffix_T && suffix
@@ -141,7 +141,7 @@ static constexpr Size_T ArrayCharCount( C && to_chars, Args&&... args )
 private:
 
 template<
-    NonIntQ C, IntQ Int, Stringy Prefix_T, Stringy Infix_T, Stringy Suffix_T, typename ...Args
+    NonIntQ C, IntQ Int, StringyQ Prefix_T, StringyQ Infix_T, StringyQ Suffix_T, typename ...Args
 >
 static constexpr Size_T arrayCharCount(
     C && to_chars,

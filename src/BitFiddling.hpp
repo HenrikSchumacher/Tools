@@ -4,7 +4,7 @@
 
 namespace Tools
 {
-    template<typename I, typename J >
+    template<typename I, IntQ J >
     inline constexpr void set_bit( I & x, const J pos, const bool digit )
     {
         const I mask = ~(static_cast<I>(1) << pos);
@@ -12,7 +12,7 @@ namespace Tools
         x = (x & mask) | (static_cast<I>(digit) << pos);
     }
     
-    template<typename I, typename J>
+    template<typename I, IntQ J>
     inline constexpr bool get_bit( const I & x, const J pos )
     {
         const I mask = static_cast<I>( static_cast<I>(1) << pos );
@@ -20,22 +20,26 @@ namespace Tools
         return ((x & mask) != I(0));
     }
     
-    template<typename I, typename J >
+    template<typename I, IntQ J >
     inline constexpr void activate_bit( I & x, const J pos )
     {
         x |= (static_cast<I>(1) << pos);
     }
     
-    template<typename I, typename J >
+    template<typename I, IntQ J >
     inline constexpr void deactivate_bit( I & x, const J pos )
     {
         x &= ~(static_cast<I>(1) << pos);
     }
     
+    // TODO: Make this right.
+    template<typename I, IntQ J >
+    inline constexpr void flip_bit( I & x, const J pos )
+    {
+        x = static_cast<I>(x ^ (static_cast<I>(1) << pos));
+    }
     
-    
-    
-    template<typename I, typename J>
+    template<typename I, IntQ J>
     inline constexpr void set_byte( I & x, const J pos, const I b )
     {
         const I mask = ( ~static_cast<I>(0xFF) ) << (pos * 8);
@@ -43,7 +47,7 @@ namespace Tools
         x = (x & mask) | (static_cast<I>(b) << (pos * 8));
     }
     
-    template<typename I, typename J>
+    template<typename I, IntQ J>
     inline constexpr I get_byte( const I & x, const J pos )
     {
         constexpr I mask = static_cast<I>(0xFF);
@@ -51,11 +55,9 @@ namespace Tools
         return ( x >> (pos * 8) ) & mask;
     }
     
-    template<typename UInt>
+    template<UnsignedIntQ UInt>
     inline constexpr int MSB( const UInt n )
     {
-        static_assert(UnsignedIntQ<UInt>,"");
-        
         if( n <= static_cast<UInt>(0) )
         {
             eprint("MSB called on 0.");
@@ -64,11 +66,9 @@ namespace Tools
     }
 
     
-    template<typename UInt>
+    template<UnsignedIntQ UInt>
     inline constexpr UInt PrevPow( const UInt n )
     {
-        static_assert(UnsignedIntQ<UInt>,"");
-        
         if( n <= static_cast<UInt>(0) )
         {
             eprint("PrevPow called on 0.");
@@ -92,11 +92,9 @@ namespace Tools
         return ( static_cast<UInt>(1) << (MSB( n ) - 1) );
     }
     
-    template<typename UInt>
+    template<UnsignedIntQ UInt>
     inline constexpr UInt NextPow( const UInt n )
     {
-        static_assert(UnsignedIntQ<UInt>,"");
-        
         constexpr UInt zero = 0;
         constexpr UInt one = 1;
         

@@ -27,19 +27,19 @@ namespace Tools
         return ToChars<T>::char_count;
     }
     
-    template<Stringy S, typename... Args>
+    template<StringyQ S, typename... Args>
     Size_T CharCount( const S & s, const Args &... args );
-    template<NonStringy S, typename... Args>
+    template<NonStringyQ S, typename... Args>
     Size_T CharCount( const S & s, const Args &... args );
     
-    template<Stringy S, typename... Args>
+    template<StringyQ S, typename... Args>
     Size_T CharCount( const S & s, const Args &... args )
     {
         using Tools::CharCount;
         return CharCount(std::string_view(s)) + CharCount(args...);
     }
     
-    template<NonStringy S, typename... Args>
+    template<NonStringyQ S, typename... Args>
 //    std::enable_if_t<ToChars<S>::implementedQ,Size_T>
     Size_T CharCount( const S & s, const Args &... args )
     {

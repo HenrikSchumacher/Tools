@@ -24,7 +24,7 @@ InString & SkipLine()
     return *this;
 }
 
-/*!@brief Skips arbitarily many whitespace characters until it finds a non-whitspace character or the end of the buffer. Does _not_ fail if no such whitespace is found.*/
+/*!@brief Skips arbitarily many whitespace characters until it finds a non-whitespace character or the end of the buffer. Does _not_ fail if no such whitespace is found.*/
 InString & SkipWhiteSpace()
 {
     if( failedQ ) return *this;

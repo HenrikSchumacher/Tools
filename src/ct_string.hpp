@@ -19,11 +19,10 @@ namespace Tools
         
         consteval ct_string()
         {
-            for( Size_T i = 0; i < n; ++i )
+            for( Size_T i = 0; i < N; ++i )
             {
                 bytes[i] = '\0';
             }
-            bytes[n] = '\0';
         }
 //        
         consteval ct_string( const ct_string & rhs )
@@ -40,10 +39,8 @@ namespace Tools
             for( Size_T i = 0; i < N; ++i ) { bytes[i] = arr[i]; }
         }
         
-        // does not include trailing nil
-        // so ct_string<10> has a max size of 9
-        // if there is an earlier nil character, size()
-        // is the length up to that nil
+        /*!@brief Return the number of character before the first `'\0'`.
+         */
         constexpr Size_T strlen() const
         {
             for( Size_T r = 0; r < n; ++r )
@@ -53,12 +50,15 @@ namespace Tools
             return n;
         }
         
-        consteval Size_T size() const
+        /*!@brief Return the number of characterd before the first '\0'.
+         */
+        constexpr Size_T size() const
         {
-            return n;
+            return strlen();
         }
         
-        consteval Size_T byte_count() const { return N; }
+        /*!@brief Return actual size in bytes, including the last '\0' byte.*/
+        static constexpr Size_T byte_count() { return N; }
         
         template<IntQ Int>
         constexpr char & operator[](const Int i)
@@ -77,39 +77,54 @@ namespace Tools
             return bytes;
         }
     
+        /*!@brief Return pointer to the first character.*/
         constexpr char * begin()
         {
-            return &bytes[0];
+            return bytes;
         }
     
+        /*!@brief Return pointer to the first character.*/
         constexpr char const * begin() const
         {
-            return &bytes[0];
+            return bytes;
         }
     
+        /*@brief Return pointer to the first `\0` character or to the last character if no `\0` appears.*/
         constexpr char * end()
         {
-            return &bytes[n];
+            return bytes + strlen();
         }
 
+        /*@brief Return pointer to the first `\0` character or to the last character if no `\0` appears.*/
         constexpr char const * end() const
         {
-            return &bytes[n];
+            return bytes + strlen();
+        }
+        
+        constexpr std::string_view view() const
+        {
+            return std::string_view(data(),strlen());
         }
         
         constexpr operator std::string_view () const
         {
-            return std::string_view(&bytes[0],&bytes[n]);
+            return std::string_view(data(),strlen());
         }
         
         friend std::ostream & operator<<( std::ostream & stream, const ct_string & s )
         {
-            return (stream << std::string_view(s));
+            return (stream << s.view());
+        }
+        
+        
+        operator std::string () const
+        {
+            return std::string(data(),strlen());
         }
         
         friend std::string ToString( const ct_string & s )
         {
-            return std::string(&s.bytes[0],n);
+            return std::string(s.data(),s.strlen());
         }
         
   
@@ -165,18 +180,18 @@ namespace Tools
         ct_string<M+N-Size_T{1}> result;
         
         // copy up to first nil in lhs:
-        for (Size_T i = 0; i < lhs.size(); ++i)
+        for (Size_T i = 0; i < lhs.strlen(); ++i)
         {
             result[i] = lhs[i];
         }
         // copy entire rhs buffer, including trailing nils:
-        for (Size_T i = 0; i < rhs.size(); ++i)
+        for (Size_T i = 0; i < rhs.strlen(); ++i)
         {
-            result[lhs.size()+i] = rhs[i];
+            result[lhs.strlen()+i] = rhs[i];
         }
 //        
 //        // zero out the leftovers, if any:
-//        for( Size_T i = lhs.size() + N; i < M+N-1; ++i )
+//        for( Size_T i = lhs.strlen() + N; i < M+N-1; ++i )
 //        {
 //            result[i] = 0;
 //        }

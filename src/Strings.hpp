@@ -4,11 +4,20 @@
 namespace Tools
 {
 
+    // Deprecated
     template<class T>
     concept Stringy = std::is_convertible_v<T,std::string_view>;
-    
+
+    // Deprecated
     template<class T>
     concept NonStringy = !Stringy<T>;
+
+    
+    template<class T>
+    concept StringyQ = std::is_convertible_v<T,std::string_view>;
+    
+    template<class T>
+    concept NonStringyQ = !StringyQ<T>;
 }
 
 #include "Strings/ToChars.hpp"
