@@ -128,7 +128,7 @@ namespace Tools
         Real Y;
         Real r2;
         
-        uniform_dist<Real,UInt64> dist { -Scalar::One<Real>, Scalar::One<Real> };
+        uniform_dist<Real,UInt64> dist { Real{-1}, Real{1} };
         
         bool computedQ = 0;
         
@@ -153,7 +153,7 @@ namespace Tools
                 
                 r2 = X * X + Y * Y;
                 
-                while ( r2 > Scalar::One<Real> || r2 == Scalar::Zero<Real> )
+                while( (r2 > Real{1}) || (r2 == Real{0}) )
                 {
                     X = dist(random_engine);
                     Y = dist(random_engine);
@@ -161,7 +161,7 @@ namespace Tools
                     r2 = X * X + Y * Y;
                 }
                 
-                const Real r  = Sqrt( - Scalar::Two<Real> * std::log( r2 ) / r2 );
+                const Real r  = Sqrt( Real{-2} * std::log( r2 ) / r2 );
                 
                 X *= r;
                 Y *= r;

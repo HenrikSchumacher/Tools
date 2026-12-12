@@ -403,7 +403,7 @@ namespace Tools
                     
                     if( std::abs(d) < eps )
                     {
-                        x[0] = Scalar::Zero<Real>;
+                        x[0] = Real{0};
                         x[1] = infty;
                         x[2] = infty;
                         

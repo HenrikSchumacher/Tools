@@ -312,8 +312,8 @@ namespace Tools
     template<int AmbDim, typename Real>
     inline Real AngleBetweenUnitVectors( cptr<Real> x, cptr<Real> y )
     {
-        Real a = Scalar::Zero<Real>;
-        Real b = Scalar::Zero<Real>;
+        Real a = 0;
+        Real b = 0;
         
         for( int i = 0; i < AmbDim; ++i )
         {
@@ -329,8 +329,8 @@ namespace Tools
     template<int AmbDim, typename Real>
     inline Real Angle( cptr<Real> x, cptr<Real> y )
     {
-        Real a2 = Scalar::Zero<Real>;
-        Real b2 = Scalar::Zero<Real>;
+        Real a2 = 0;
+        Real b2 = 0;
 
         for( int i = 0; i < AmbDim; ++i )
         {
@@ -412,8 +412,8 @@ namespace Tools
     {
         static_assert(Scalar::RealQ<Real>,"");
         
-        return (x >= Scalar::Zero<Real> ) && (x <= std::numeric_limits<Real>::max())
-            ? Detail::SqrtNewtonRaphson(x, x, Scalar::Zero<Real> )
+        return (x >= Real{0} ) && (x <= std::numeric_limits<Real>::max())
+            ? Detail::SqrtNewtonRaphson(x, x, Real{0} )
             : std::numeric_limits<Real>::quiet_NaN();
     }
     
