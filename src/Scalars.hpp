@@ -242,8 +242,7 @@ namespace Tools
         template<typename T> constexpr Scalar::Real<T> Fourth  = One<T>/Four<T>;
         template<typename T> constexpr Scalar::Real<T> Fifth   = One<T>/Fife<T>;
         template<typename T> constexpr Scalar::Real<T> Sixth   = One<T>/Six<T>;
-        
-        
+                
         template<typename T> constexpr Scalar::Complex<T> I {0,1};
         
         template<typename T> constexpr Scalar::Real<T> Pi = static_cast<Scalar::Real<T>>(3.141592653589793238462643383279502884197);
@@ -260,6 +259,15 @@ namespace Tools
         template<typename T> constexpr Scalar::Real<T> Infty    = std::numeric_limits<Scalar::Real<T>>::has_infinity ? std::numeric_limits<Scalar::Real<T>>::infinity() : std::numeric_limits<Scalar::Real<T>>::max();
         
         template<typename T> constexpr Scalar::Real<T> Min      = std::numeric_limits<Scalar::Real<T>>::lowest();
+        
+        
+        template<typename T> constexpr T NaN = std::numeric_limits<Real64>::quiet_NaN();
+        template<> constexpr Real64 NaN<Real64> = std::numeric_limits<Real64>::quiet_NaN();
+        template<> constexpr Real32 NaN<Real32> = std::numeric_limits<Real32>::quiet_NaN();
+        
+        template<> constexpr Complex64 NaN<Complex64> = Complex64(NaN<Real64>,NaN<Real64>);
+        template<> constexpr Complex32 NaN<Complex32> = Complex32(NaN<Real32>,NaN<Real32>);
+        
         
     } // namespace Scalar
     

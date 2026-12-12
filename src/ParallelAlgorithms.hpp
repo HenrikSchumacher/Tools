@@ -13,6 +13,16 @@ namespace Tools
     static constexpr Parallel_T Parallel   = Parallel_T::True;
     static constexpr Parallel_T Sequential = Parallel_T::False;
     
+    constexpr auto to_ct_string( Parallel_T parQ )
+    {
+        switch (parQ)
+        {
+            case Parallel:   return ct_string("Parallel\0\0");
+            case Sequential: return ct_string("Sequential");
+        }
+    }
+    
+    [[deprecated("Use to_ct_string instead.")]]
     constexpr std::string ToString( const Parallel_T & parQ )
     {
         switch (parQ)
@@ -27,7 +37,7 @@ namespace Tools
         return (parQ == Parallel) ? Ramp_1(static_cast<Int>(thread_count)) : Int(1);
     }
     
-    
+
     template<typename T, IntQ I, typename F>
     inline void parallel_prefix_scan(
         cptr<T>  a,
