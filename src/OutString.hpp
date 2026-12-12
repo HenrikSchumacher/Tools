@@ -472,6 +472,11 @@ namespace Tools
     // Better do not use it for writing strings that need to be parsed.
     // Better use the combo Put<<Something>> / Take<<Something>>.
 
+    OutString & operator<<( OutString & s, const char * x )
+    {
+        return s.PutChars(std::string_view(x,std::strlen(x)));
+    }
+    
     template<typename T>
     OutString & operator<<( OutString & s, const T & x )
     {
