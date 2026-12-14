@@ -2,7 +2,6 @@
 
 namespace Tools
 {
-    
     template<typename T, IntQ Int>
     void reverse_buffer(
         mptr<T> x, const Int n
@@ -16,7 +15,6 @@ namespace Tools
             x[i]     = std::move(x[n-i-1]);
             x[n-i-1] = std::move(buffer);
         }
-//        std::reverse(&x[0],&x[n]);
     }
     
     template<Side dir, typename T, IntQ Int>
