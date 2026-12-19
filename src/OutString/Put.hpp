@@ -39,14 +39,14 @@ OutString & Put( const char(&c)[n] )
 template<bool checkQ = true>
 OutString & PutChars( std::string_view s )
 {
-    return PutChars<checkQ>( &s[0], s.size() );
+    return PutChars<checkQ>( s.begin(), s.size() );
 }
 
 
 template<bool checkQ = true>
 OutString & Put( std::string_view s )
 {
-    return PutChars<checkQ>( &s[0], s.size() );
+    return PutChars(s);
 }
 
 template<bool checkQ = true>
