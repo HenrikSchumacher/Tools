@@ -99,8 +99,9 @@ namespace Tools
         ParallelDo(
             [&f,begin,end,thread_count]( const Int thread )
             {
-                const Int i_begin = begin + JobPointer( end - begin, thread_count, thread     );
-                const Int i_end   = begin + JobPointer( end - begin, thread_count, thread + 1 );
+                const Int i_begin = static_cast<Int>(begin + JobPointer( static_cast<Int>(end - begin), thread_count, thread     ));
+                const Int i_end   = static_cast<Int>(begin + JobPointer( static_cast<Int>(end - begin), thread_count, static_cast<Int>(thread + Int{1}) ));
+                
                 
                 SequentialDo( std::forward<F>(f), i_begin, i_end, thread );
             },
