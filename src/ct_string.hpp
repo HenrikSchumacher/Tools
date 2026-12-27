@@ -265,15 +265,15 @@ namespace Tools
 
         Size_T x_ptr = 0;
 
-        Int d = i % Int{10};
-        Int r = i / Int{10};
+        Int d = static_cast<Int>(((i < Int{0}) ? -i : i) % Int{10});
+        Int r = static_cast<Int>(((i < Int{0}) ? -i : i) / Int{10});
 
         x[x_ptr++] = static_cast<Int8>(d);
 
-        while( r != 0 )
+        while( r != Int{0} )
         {
-            d = r % Int{10};
-            r = r / Int{10};
+            d = static_cast<Int>(r % Int{10});
+            r = static_cast<Int>(r / Int{10});
 
             x[x_ptr++] = static_cast<Int8>(d);
         }
@@ -286,7 +286,7 @@ namespace Tools
         }
 
         // Reverse
-        while( x_ptr > Int{0} )
+        while( x_ptr > Size_T{0} )
         {
             s[s_ptr++] = digits[x[--x_ptr]];
         }
